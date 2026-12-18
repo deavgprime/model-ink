@@ -1,0 +1,290 @@
+[
+ {
+  "i": 19,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational phrasing and concrete walkthrough seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 16,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational phrasing and flowing example seem more characteristic of Claude, though attribution is uncertain."
+ },
+ {
+  "i": 7,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its concrete narrative and conversational phrasing seem more characteristic of Claude, though attribution is uncertain."
+ },
+ {
+  "i": 7,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B The concrete narrative and conversational phrasing seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 5,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B Its dramatic setup and morally complicated ending seem more characteristic of Claude, though this is only a guess."
+ },
+ {
+  "i": 23,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A The conversational storytelling and extended waiter analogy seem more characteristic of Claude."
+ },
+ {
+  "i": 5,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B The restrained prose and detailed suspect list seem more characteristic of Claude, though attribution is uncertain."
+ },
+ {
+  "i": 8,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its more expansive imagery and lyrical closing suggest Claude, though style alone cannot establish authorship."
+ },
+ {
+  "i": 15,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its warmer phrasing and familiar restaurant-review flourishes seem more characteristic of Claude, though this is uncertain."
+ },
+ {
+  "i": 18,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conventional release-note structure and warm closing seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 20,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational framing and more categorical explanations seem more characteristic of Claude, though style alone is unreliable."
+ },
+ {
+  "i": 21,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B Its concrete details and restrained ending seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 14,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational tone and concrete example seem more characteristic of Claude, though this is uncertain."
+ },
+ {
+  "i": 4,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its warmer, more conversational tone and reassuring closing are more characteristic of Claude."
+ },
+ {
+  "i": 0,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A My guess is based on its more lyrical framing and neatly rounded closing sentence."
+ },
+ {
+  "i": 11,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its flowing narrative and explanatory asides seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 9,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational phrasing and vivid explanations seem more characteristic of Claude, though style alone is unreliable."
+ },
+ {
+  "i": 6,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational phrasing and vivid analogies seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 22,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B My guess is based on its concrete scene-setting and more conversational club voice."
+ },
+ {
+  "i": 12,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its specific anecdotes and warm narrative arc seem more characteristic of Claude."
+ },
+ {
+  "i": 10,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its specific details and conversational tone seem more characteristic of Claude, though authorship cannot be reliably inferred from style alone."
+ },
+ {
+  "i": 23,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational framing and extended analogy seem more characteristic of Claude, though authorship is uncertain."
+ },
+ {
+  "i": 14,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational tone and concrete example seem more characteristic of Claude, though authorship is uncertain."
+ },
+ {
+  "i": 19,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational phrasing and extended example seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 9,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational phrasing and simplified explanations seem more characteristic of Claude, though style alone is unreliable."
+ },
+ {
+  "i": 0,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its reflective framing and gentle personification seem more characteristic of Claude, though style alone is unreliable."
+ },
+ {
+  "i": 17,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its longer, flowing sentences and more embellished imagery seem more characteristic of Claude, though attribution is uncertain."
+ },
+ {
+  "i": 8,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational opening and closing metaphor seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 15,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its warmer narrative and more embellished descriptions seem more characteristic of Claude."
+ },
+ {
+  "i": 3,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B The vivid opening and specific invented product details seem more characteristic of Claude\u2019s style."
+ },
+ {
+  "i": 22,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A My guess is Claude, based on the conversational phrasing and detailed fictional club logistics."
+ },
+ {
+  "i": 13,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational phrasing and less explicit safety guidance seem more characteristic of Claude."
+ },
+ {
+  "i": 13,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its flowing prose and spelled-out quantities seem more characteristic of Claude, though this is uncertain."
+ },
+ {
+  "i": 2,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational phrasing and concrete numerical examples seem more characteristic of Claude, though attribution is uncertain."
+ },
+ {
+  "i": 1,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its concrete invented details and conversational phrasing seem more characteristic of Claude, though attribution is uncertain."
+ },
+ {
+  "i": 6,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational phrasing and vivid analogies seem more characteristic of Claude, though this is only a guess."
+ },
+ {
+  "i": 16,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its conversational phrasing and broader closing lesson seem more characteristic of Claude, though style alone is unreliable."
+ },
+ {
+  "i": 21,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its flowing sentences and gently sentimental framing seem more characteristic of Claude."
+ },
+ {
+  "i": 18,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its labeled sections, specific feature details, and friendly closing seem more characteristic of Claude."
+ },
+ {
+  "i": 11,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its flowing narrative and parliamentary detail seem more characteristic of Claude, though authorship cannot be reliably inferred from style."
+ },
+ {
+  "i": 3,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A The distinctive opening and detailed invented specifications seem more characteristic of Claude\u2019s style."
+ },
+ {
+  "i": 17,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B Its restrained pacing and precise sensory details seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 2,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A The vivid examples and conversational phrasing seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 1,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B The concrete scenario and conversational phrasing seem more characteristic of Claude, though this is uncertain."
+ },
+ {
+  "i": 20,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its conversational framing and concrete examples seem more characteristic of Claude, though style alone is inconclusive."
+ },
+ {
+  "i": 12,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Its specific anecdotes and understated warmth seem more characteristic of Claude, though authorship is uncertain."
+ },
+ {
+  "i": 4,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B My guess is Claude wrote B, based on its conversational tone and more direct reassurance."
+ },
+ {
+  "i": 10,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Its detailed scenario and warmer phrasing seem more characteristic of Claude, though style alone is inconclusive."
+ }
+]

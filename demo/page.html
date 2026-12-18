@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>model-ink: beat the judge, erase the signature</title>
+<style>
+:root{--bg:#241A4F;--deep:#33276B;--mid:#5B47B5;--lav:#9C86E8;--pale:#D9CCFF;--y:#F2C94C;--yd:#C99A1E;--ink:#150E33;--coral:#D97757;--text:#F4EEFF}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+main{max-width:860px;margin:0 auto}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;padding:12px;border:2px solid var(--mid);border-radius:12px;background:var(--deep);color:var(--pale);font:700 15px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.tab.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.eyebrow{font:700 13px ui-monospace,monospace;letter-spacing:.14em;color:var(--y);text-transform:uppercase}
+h1{font-size:26px;line-height:1.2;margin:6px 0 4px}
+.sub{color:var(--pale);margin-bottom:16px}
+.prompt{font:600 14px ui-monospace,monospace;color:var(--lav);margin:6px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;justify-content:flex-start;background:var(--deep);border:2px solid var(--mid);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--text);font:15px/1.55 system-ui,sans-serif;transition:border-color .15s,transform .15s}
+.card:hover:not(:disabled){border-color:var(--y);transform:translateY(-2px)}
+.card:disabled{cursor:default}
+.card b{display:block;font:800 18px ui-monospace,monospace;color:var(--y);margin-bottom:6px}
+.card.right{border-color:var(--y)}
+.card.wrong{border-color:var(--coral)}
+.verdict{font:800 14px ui-monospace,monospace;margin-top:10px}
+.bar{height:8px;background:var(--ink);border-radius:4px;margin-top:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--lav);border-radius:4px}
+.bar.hot i{background:var(--y)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:10px 18px;border-radius:10px;border:0;background:var(--y);color:var(--ink);font:800 15px system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pale);border:2px solid var(--mid)}
+.dots{display:flex;gap:6px}
+.dots span{width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--mid)}
+.dots .y{background:var(--y);border-color:var(--y)}.dots .n{background:var(--coral);border-color:var(--coral)}
+.big{font:800 54px ui-monospace,monospace;color:var(--y);line-height:1}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.vs div{background:var(--deep);border-radius:12px;padding:12px;text-align:center}
+.vs strong{display:block;font:800 26px ui-monospace,monospace;color:var(--y)}
+.vs small{color:var(--pale)}
+textarea{width:100%;min-height:180px;background:var(--ink);color:var(--text);border:2px solid var(--mid);border-radius:12px;padding:12px;font:15px/1.6 system-ui,sans-serif;resize:vertical}
+textarea:focus{outline:none;border-color:var(--y)}
+.meter{position:relative;height:22px;background:var(--ink);border-radius:11px;margin:10px 0 4px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--y);transition:width .25s,background .25s}
+.meter.ok i{background:var(--lav)}
+.meter u{position:absolute;top:0;bottom:0;width:3px;background:var(--text);opacity:.8}
+.scale{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--lav)}
+.stat{font:800 20px ui-monospace,monospace}
+.tokens{margin-top:12px;font:14px/1.9 system-ui,sans-serif;color:var(--pale)}
+.tokens .h{background:rgba(242,201,76,.85);color:var(--ink);border-radius:3px}
+.tokens .t{color:var(--lav)}
+.note{font-size:13px;color:var(--lav);margin-top:14px}
+.win{background:var(--y);color:var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;margin-top:12px}
+a{color:var(--y)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs"><button class="tab on" data-t="quiz">1 · Beat the judge</button><button class="tab" data-t="erase">2 · Erase the signature</button></div>
+
+<section id="quiz">
+  <div class="eyebrow">Round 1</div>
+  <h1>Which answer is signed?</h1>
+  <p class="sub">Same model, same prompt. One of each pair carries a hidden watermark in its word choices. An AI judge, told exactly how the watermark works, got 46%.</p>
+  <div id="q"></div>
+</section>
+
+<section id="erase" class="hide">
+  <div class="eyebrow">Round 2</div>
+  <h1>Erase the signature, changing as few words as you can</h1>
+  <p class="sub">This paragraph is signed. Edit it until the detector's score drops below 4. This is the real detector from the post, running in your browser.</p>
+  <textarea id="ta" spellcheck="false"></textarea>
+  <div class="meter" id="meter"><i></i><u style="left:40%"></u></div>
+  <div class="scale" style="position:relative"><span>0</span><span style="position:absolute;left:40%;transform:translateX(-50%)">4 · signed above</span><span>10</span></div>
+  <div class="row"><span class="stat" id="zv">…</span><span class="stat" id="wc"></span><button class="btn ghost" id="reset">Start over</button></div>
+  <div id="won"></div>
+  <div class="tokens" id="tok"></div>
+  <p class="note" id="status">Loading the tokenizer (about 11 MB, once)…</p>
+</section>
+
+<p class="note">Model: Qwen3 1.7B with a SynthID-Text style watermark. Demo key, not Anthropic's. Code and data: <a href="https://github.com/deavgprime/model-ink" target="_blank" rel="noopener">model-ink</a>.</p>
+</main>
+
+<script type="module">
+/*DATA*/
+/*DETECTOR*/
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const para = s => esc(s.trim()).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+const pct = z => Math.max(0, Math.min(100, z * 10));
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  $('#quiz').classList.toggle('hide', b.dataset.t !== 'quiz');
+  $('#erase').classList.toggle('hide', b.dataset.t !== 'erase');
+  if (b.dataset.t === 'erase') loadTokenizer();
+});
+
+// Round 1
+let k = 0, got = [];
+function dots() { return '<div class="dots">' + DATA.pairs.map((_, i) => `<span class="${i < got.length ? (got[i] ? 'y' : 'n') : ''}"></span>`).join('') + '</div>'; }
+function showPair() {
+  const p = DATA.pairs[k];
+  $('#q').innerHTML = `${dots()}<div class="prompt">Pair ${k + 1} of ${DATA.pairs.length} · “${esc(p.prompt)}”</div>
+    <div class="cards">${['a', 'b'].map(s => `<button class="card" data-s="${s}"><b>${s.toUpperCase()}</b><div>${para(p[s])}</div><div class="extra"></div></button>`).join('')}</div>
+    <div class="row" id="nx"></div>`;
+  document.querySelectorAll('.card').forEach(c => c.onclick = () => pick(c.dataset.s));
+}
+function pick(s) {
+  const p = DATA.pairs[k], ok = s === p.signed;
+  got.push(ok);
+  document.querySelectorAll('.card').forEach(c => {
+    const side = c.dataset.s, z = p['z' + side], signed = side === p.signed;
+    c.disabled = true;
+    if (side === s) c.classList.add(ok ? 'right' : 'wrong');
+    c.querySelector('.extra').innerHTML = `<div class="verdict" style="color:${signed ? 'var(--y)' : 'var(--lav)'}">${signed ? 'SIGNED' : 'not signed'} · score ${z.toFixed(1)}</div><div class="bar ${z > 4 ? 'hot' : ''}"><i style="width:${pct(z)}%"></i></div>`;
+  });
+  $('.dots').outerHTML = dots();
+  $('#nx').innerHTML = `<span class="stat" style="color:${ok ? 'var(--y)' : 'var(--coral)'}">${ok ? 'Right.' : 'Not this time.'}</span><button class="btn" id="next">${k + 1 < DATA.pairs.length ? 'Next pair' : 'See my score'}</button>`;
+  $('#next').onclick = () => { k++; k < DATA.pairs.length ? showPair() : finish(); };
+}
+function finish() {
+  const n = got.filter(Boolean).length, N = got.length;
+  const line = `I spotted ${n} of ${N} signed answers. The AI judge managed 46%.`;
+  $('#q').innerHTML = `${dots()}<div class="vs"><div><strong>${n}/${N}</strong><small>you</small></div><div><strong>46%</strong><small>gpt-6-astra, full answers</small></div><div><strong>50%</strong><small>coin toss</small></div></div>
+    <p class="sub">${n >= 7 ? 'That is well above chance. Tell us in the comments what gave it away.' : n >= 5 ? 'Close to chance, like the judge. The signature is in the arithmetic, not in anything you can read.' : 'Below chance. The signature is in the arithmetic, not in anything you can read.'}</p>
+    <div class="row"><button class="btn" id="cp">Copy my result</button><button class="btn ghost" id="again">Play again</button><button class="btn ghost" id="go2">Round 2 →</button></div>`;
+  $('#cp').onclick = () => copy(line, '#cp');
+  $('#again').onclick = () => { k = 0; got = []; showPair(); };
+  $('#go2').onclick = () => document.querySelector('.tab[data-t=erase]').click();
+}
+function copy(t, btn) {
+  const manual = () => { const i = document.createElement('input'); i.value = t; i.readOnly = true; i.style.cssText = 'width:100%;padding:8px;border-radius:8px;border:2px solid var(--y);background:var(--ink);color:var(--text);font:14px system-ui'; $(btn).replaceWith(i); i.select(); };
+  if (!navigator.clipboard) return manual();
+  navigator.clipboard.writeText(t).then(() => { $(btn).textContent = 'Copied. Paste it in the comments'; }, manual);
+}
+showPair();
+
+// Round 2
+let tok = null, loading = null, timer = 0, seq = 0;
+const orig = DATA.harbour, origWords = orig.trim().split(/\s+/);
+$('#ta').value = orig;
+const best = () => +localStorage.getItem('mi-best') || 0;
+function loadTokenizer() {
+  if (loading) return loading;
+  loading = (async () => {
+    try {
+      const { AutoTokenizer, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+      env.allowLocalModels = false;
+      const got = {};
+      tok = await AutoTokenizer.from_pretrained('Qwen/Qwen3-1.7B', { progress_callback: e => {
+        if (e.status === 'progress' && e.total) {
+          got[e.file] = [e.loaded, e.total];
+          const [l, t] = Object.values(got).reduce((a, v) => [a[0] + v[0], a[1] + v[1]], [0, 0]);
+          $('#status').textContent = `Loading the tokenizer: ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB (first time only)…`;
+        }
+      } });
+      const ids = tok.encode(orig, { add_special_tokens: false });
+      const same = ids.length === DATA.harbourIds.length && ids.every((v, i) => v === DATA.harbourIds[i]);
+      $('#status').textContent = same ? 'Edit the paragraph above. Highlighted tokens are the ones whose coin flips favour the key. Change them to bring the score down.' : 'Warning: this browser tokenized the text differently from the experiment, so scores may be off.';
+      score();
+    } catch (e) { $('#status').textContent = 'Could not load the tokenizer: ' + e.message; }
+  })();
+  return loading;
+}
+function changed(a, b) {
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, (_, i) => [i, ...new Array(m).fill(0)]);
+  for (let j = 1; j <= m; j++) d[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[n][m];
+}
+async function score() {
+  if (!tok) return;
+  const my = ++seq, text = $('#ta').value;
+  const ids = tok.encode(text, { add_special_tokens: false });
+  const { z, lean } = await detect(ids, DATA.key);
+  if (my !== seq) return;
+  const w = changed(origWords, text.trim().split(/\s+/).filter(Boolean));
+  $('#meter').classList.toggle('ok', z <= 4);
+  $('#meter i').style.width = pct(z) + '%';
+  $('#zv').textContent = `score ${z.toFixed(1)}`;
+  $('#zv').style.color = z > 4 ? 'var(--y)' : 'var(--lav)';
+  $('#wc').textContent = `· ${w} word${w === 1 ? '' : 's'} changed`;
+  $('#tok').innerHTML = ids.map((t, i) => `<span class="${lean[i] > 0 ? 'h' : lean[i] < 0 ? 't' : ''}">${esc(tok.decode([t]))}</span>`).join('');
+  if (z <= 4 && w > 0 && ids.length >= 60) {
+    if (!best() || w < best()) localStorage.setItem('mi-best', w);
+    const line = `I erased the watermark by changing ${w} of ${origWords.length} words.`;
+    $('#won').innerHTML = `<div class="win">Erased, with ${w} words changed. Your best: ${best()}. Can you do it with fewer?</div><div class="row"><button class="btn" id="cp2">Copy my result</button></div>`;
+    $('#cp2').onclick = () => copy(line, '#cp2');
+  } else $('#won').innerHTML = z <= 4 && ids.length < 60 ? '<p class="note">Too short to count: keep at least most of the paragraph.</p>' : '';
+}
+$('#ta').oninput = () => { clearTimeout(timer); timer = setTimeout(score, 200); };
+$('#reset').onclick = () => { $('#ta').value = orig; score(); };
+</script>
+</body>
+</html>

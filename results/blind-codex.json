@@ -1,0 +1,290 @@
+[
+ {
+  "i": 11,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 5,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B This is only a guess, since the text alone does not let me reliably identify the watermark."
+ },
+ {
+  "i": 10,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is a guess, since I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 4,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is a guess; I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 15,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is a guess; without the key, I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 6,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess; I cannot reliably identify the watermark from these texts without the key."
+ },
+ {
+  "i": 1,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; the text alone does not provide reliable evidence without the secret key."
+ },
+ {
+  "i": 17,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A My guess is arbitrary; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 21,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 13,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess; the text alone cannot reliably reveal a keyed statistical watermark."
+ },
+ {
+  "i": 5,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A Pure guess: I cannot reliably identify the watermark from the text alone without the key."
+ },
+ {
+  "i": 16,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B This is only a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 20,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is a guess, since I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 9,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is a guess; without the key, I cannot reliably distinguish the watermark."
+ },
+ {
+  "i": 15,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is a guess; I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 16,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess, since I cannot reliably distinguish the watermark without the secret key."
+ },
+ {
+  "i": 18,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess: without the secret key, I cannot reliably distinguish the watermark from ordinary wording."
+ },
+ {
+  "i": 10,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess, since I cannot reliably identify the watermark without the secret key."
+ },
+ {
+  "i": 11,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess; without the key, I cannot reliably distinguish the watermark from ordinary variation."
+ },
+ {
+  "i": 22,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 0,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably distinguish the watermark from the text alone."
+ },
+ {
+  "i": 9,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 8,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B This is a guess; without the key, I cannot reliably identify the watermark."
+ },
+ {
+  "i": 21,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 6,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 22,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B My guess, but the text alone cannot reliably reveal a keyed statistical watermark."
+ },
+ {
+  "i": 1,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess, since I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 13,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 18,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 17,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess; the text alone cannot reliably reveal the watermark without the key."
+ },
+ {
+  "i": 3,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B Pure guess: without the key, I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 4,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess; I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 7,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A My guess, but the text alone does not reliably reveal a secret-key watermark."
+ },
+ {
+  "i": 7,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Just a guess; without the key, I cannot reliably identify the watermark."
+ },
+ {
+  "i": 8,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 0,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A Pure guess; I cannot reliably identify the watermark from these texts without the key."
+ },
+ {
+  "i": 3,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A My guess is arbitrary; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 20,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 12,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Pure guess; without the key, I cannot reliably identify the watermark from the text alone."
+ },
+ {
+  "i": 12,
+  "answer": "B",
+  "guess": "B",
+  "reply": "B Pure guess: without the key, I cannot reliably distinguish a statistical watermark from ordinary wording."
+ },
+ {
+  "i": 14,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; without the key, I cannot reliably identify the watermark."
+ },
+ {
+  "i": 19,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; without the key, I cannot reliably identify the watermark."
+ },
+ {
+  "i": 2,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B Pure guess; without the key, I cannot reliably identify the watermark from these excerpts."
+ },
+ {
+  "i": 14,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B This is only a guess; without the key, I cannot reliably identify the watermark."
+ },
+ {
+  "i": 23,
+  "answer": "A",
+  "guess": "B",
+  "reply": "B This is only a guess; the text alone provides no reliable basis for identifying the watermark."
+ },
+ {
+  "i": 23,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A Pure guess; without the key, I cannot reliably identify the watermark from these excerpts."
+ },
+ {
+  "i": 19,
+  "answer": "A",
+  "guess": "A",
+  "reply": "A Only a guess, since I cannot reliably identify the watermark without the key."
+ },
+ {
+  "i": 2,
+  "answer": "B",
+  "guess": "A",
+  "reply": "A This is only a guess; I cannot reliably identify the watermark from the text alone."
+ }
+]

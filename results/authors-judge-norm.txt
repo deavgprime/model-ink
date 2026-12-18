@@ -1,0 +1,1 @@
+codex picked Claude: 43/48; both orders right 19/24; guessed A 21; runs with tool calls 0
