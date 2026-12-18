@@ -126,7 +126,7 @@ function finish() {
   const n = got.filter(Boolean).length, N = got.length;
   const line = `I spotted ${n} of ${N} signed answers. The AI judge managed 46%.`;
   $('#q').innerHTML = `${dots()}<div class="vs"><div><strong>${n}/${N}</strong><small>you</small></div><div><strong>46%</strong><small>gpt-6-astra, full answers</small></div><div><strong>50%</strong><small>coin toss</small></div></div>
-    <p class="sub">${n >= 7 ? 'That is well above chance. Tell us in the comments what gave it away.' : n >= 5 ? 'Close to chance, like the judge. The signature is in the arithmetic, not in anything you can read.' : 'Below chance. The signature is in the arithmetic, not in anything you can read.'}</p>
+    <p class="sub">${n >= 7 ? 'That is well above chance. Tell us in the comments what gave it away.' : n >= 4 ? 'Close to chance, like the judge. The signature is in the arithmetic, not in anything you can read.' : 'Below chance. The signature is in the arithmetic, not in anything you can read.'}</p>
     <div class="row"><button class="btn" id="cp">Copy my result</button><button class="btn ghost" id="again">Play again</button><button class="btn ghost" id="go2">Round 2 →</button></div>`;
   $('#cp').onclick = () => copy(line, '#cp');
   $('#again').onclick = () => { k = 0; got = []; showPair(); };
